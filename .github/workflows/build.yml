@@ -1,0 +1,85 @@
+name: Build Desktop Installers
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15-intel
+            target: universal-apple-darwin
+            bundle: dmg
+            out: redpen-essay-grader-mac.dmg
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            bundle: nsis
+            out: redpen-essay-grader-windows-setup.exe
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Add macOS universal Rust targets
+        if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run frontend typecheck and unit tests
+        run: npm run typecheck && npm test
+
+      - name: Run Rust bridge unit tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Build Tauri installer
+        run: npx tauri build --target ${{ matrix.target }} --bundles ${{ matrix.bundle }}
+
+      - name: Package browser extension zip
+        if: runner.os == 'macOS'
+        run: zip -r redpen-essay-grader-browser-extension.zip browser-extension
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.out }}
+          path: |
+            src-tauri/target/${{ matrix.target }}/release/bundle/${{ matrix.bundle }}/*.dmg
+            src-tauri/target/${{ matrix.target }}/release/bundle/${{ matrix.bundle }}/*.exe
+
+      - name: Upload browser extension artifact
+        if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: redpen-essay-grader-browser-extension.zip
+          path: redpen-essay-grader-browser-extension.zip
+
+      - name: Attach installers to GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp src-tauri/target/${{ matrix.target }}/release/bundle/${{ matrix.bundle }}/*.${{ matrix.bundle == 'dmg' && 'dmg' || 'exe' }} "${{ matrix.out }}"
+          gh release create "$GITHUB_REF_NAME" "${{ matrix.out }}" --generate-notes \
+            || gh release upload "$GITHUB_REF_NAME" "${{ matrix.out }}" --clobber
+          if [ "${{ runner.os }}" = "macOS" ]; then
+            gh release upload "$GITHUB_REF_NAME" redpen-essay-grader-browser-extension.zip --clobber
+          fi

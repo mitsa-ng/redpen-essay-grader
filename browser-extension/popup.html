@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <title>紅筆作文批改橋接</title>
+    <style>
+      body {
+        width: 280px;
+        margin: 0;
+        padding: 14px;
+        background: #f4f1ea;
+        color: #1e1d1a;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 12px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #dfdad0;
+        border-radius: 8px;
+        padding: 12px;
+      }
+      h1 {
+        margin: 0 0 8px 0;
+        font-size: 14px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .ok {
+        color: #1c7447;
+        font-weight: 600;
+      }
+      .off {
+        color: #b83227;
+        font-weight: 600;
+      }
+      p {
+        margin: 8px 0 0 0;
+        color: #57534a;
+        line-height: 1.5;
+      }
+      button {
+        margin-top: 10px;
+        width: 100%;
+        padding: 7px 10px;
+        border-radius: 6px;
+        border: 1px solid #dfdad0;
+        background: #faf8f4;
+        color: #1e1d1a;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #f4f1ea;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>紅筆作文批改橋接</h1>
+      <div class="row">
+        <span>桌面軟體狀態</span>
+        <span id="bridge-state">檢查中...</span>
+      </div>
+      <p>
+        支援 ChatGPT、Claude 與 Gemini 網頁版。請先開啟「紅筆作文批改站」桌面軟體，於軟體內點選送出批改即可自動貼圖並回傳座標。
+      </p>
+      <button id="recheck-btn" type="button">重新檢查連線</button>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

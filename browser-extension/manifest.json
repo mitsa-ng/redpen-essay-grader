@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "紅筆作文批改橋接 (RedPen Bridge)",
+  "version": "0.1.0",
+  "description": "搭配紅筆作文批改站桌面軟體，自動將作文圖片與評分標準貼入 ChatGPT、Claude、Gemini 並回傳座標標記。",
+  "permissions": ["alarms"],
+  "host_permissions": [
+    "http://127.0.0.1:47832/*",
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "紅筆作文批改橋接"
+  }
+}

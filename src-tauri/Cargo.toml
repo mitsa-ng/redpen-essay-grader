@@ -1,0 +1,29 @@
+[package]
+name = "essay-grader-desktop"
+version = "0.1.0"
+description = "Standalone cross-platform desktop app for visual essay grading via ChatGPT, Claude, and Gemini web"
+edition = "2021"
+
+[lib]
+name = "essay_grader_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+axum = { version = "0.7", features = ["json"] }
+tower-http = { version = "0.5", features = ["cors"] }
+uuid = { version = "1", features = ["v4"] }
+base64 = "0.22"
+rfd = { version = "0.18", default-features = false, features = ["common-controls-v6"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
