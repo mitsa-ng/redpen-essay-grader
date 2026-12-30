@@ -25,11 +25,11 @@ jobs:
           - os: macos-15-intel
             target: universal-apple-darwin
             bundle: dmg
-            out: redpen-essay-grader-mac.dmg
+            out: 紅筆作文批改站-macOS安裝檔.dmg
           - os: windows-latest
             target: x86_64-pc-windows-msvc
             bundle: nsis
-            out: redpen-essay-grader-windows-setup.exe
+            out: 紅筆作文批改站-Windows安裝檔.exe
     steps:
       - uses: actions/checkout@v4
 
@@ -55,7 +55,7 @@ jobs:
 
       - name: Package browser extension zip
         if: runner.os == 'macOS'
-        run: zip -r redpen-essay-grader-browser-extension.zip browser-extension
+        run: zip -r "紅筆作文批改站-瀏覽器擴充功能.zip" browser-extension
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
@@ -69,8 +69,8 @@ jobs:
         if: runner.os == 'macOS'
         uses: actions/upload-artifact@v4
         with:
-          name: redpen-essay-grader-browser-extension.zip
-          path: redpen-essay-grader-browser-extension.zip
+          name: 紅筆作文批改站-瀏覽器擴充功能.zip
+          path: 紅筆作文批改站-瀏覽器擴充功能.zip
 
       - name: Attach installers to GitHub Release on tag
         if: startsWith(github.ref, 'refs/tags/v')
@@ -78,8 +78,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp src-tauri/target/${{ matrix.target }}/release/bundle/${{ matrix.bundle }}/*.${{ matrix.bundle == 'dmg' && 'dmg' || 'exe' }} "${{ matrix.out }}"
-          gh release create "$GITHUB_REF_NAME" "${{ matrix.out }}" --generate-notes \
-            || gh release upload "$GITHUB_REF_NAME" "${{ matrix.out }}" --clobber
+          gh release create "$GITHUB_REF_NAME" "${{ matrix.out }}#${{ matrix.out }}" --title "紅筆作文批改站 $GITHUB_REF_NAME" --generate-notes \
+            || gh release upload "$GITHUB_REF_NAME" "${{ matrix.out }}#${{ matrix.out }}" --clobber
           if [ "${{ runner.os }}" = "macOS" ]; then
-            gh release upload "$GITHUB_REF_NAME" redpen-essay-grader-browser-extension.zip --clobber
+            gh release upload "$GITHUB_REF_NAME" "紅筆作文批改站-瀏覽器擴充功能.zip#紅筆作文批改站-瀏覽器擴充功能.zip" --clobber
           fi

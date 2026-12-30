@@ -39,9 +39,10 @@ flowchart LR
 
 ## 下載與安裝
 
-1. 前往本倉庫右側的 **Releases**（或透過下方「本機開發與打包」自行建置），下載對應系統的安裝檔：
-   - **macOS**：`redpen-essay-grader-mac.dmg`（Universal，同時支援 Apple Silicon 與 Intel）
-   - **Windows**：`redpen-essay-grader-windows-setup.exe`
+1. 前往本倉庫右側的 **[Releases](https://github.com/mitsa-ng/redpen-essay-grader/releases)**（或透過下方「本機開發與打包」自行建置），下載對應系統的安裝檔：
+   - **macOS**：`紅筆作文批改站-macOS安裝檔.dmg`（Universal，同時支援 Apple Silicon 與 Intel）
+   - **Windows**：`紅筆作文批改站-Windows安裝檔.exe`
+   - **瀏覽器擴充功能（選用）**：`紅筆作文批改站-瀏覽器擴充功能.zip`（桌面軟體內亦已內附並會自動同步）
 2. 安裝並啟動「**紅筆作文批改站**」。
 
 ---
