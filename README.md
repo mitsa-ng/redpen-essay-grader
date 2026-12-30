@@ -7,6 +7,8 @@
 [![Tech](https://img.shields.io/badge/Built%20with-Tauri%20v2%20%2B%20React%20%2B%20Rust-B83227?style=flat-square)](#本機開發與打包)
 [![Extension](https://img.shields.io/badge/Browser-Chrome%20%7C%20Edge%20%7C%20Brave-1B5E9E?style=flat-square)](#首次設定安裝瀏覽器橋接擴充功能)
 
+![實際批改視覺化成果：手寫英語作文座標標記與右側評分總表](docs/screenshots/04-graded-result.jpg)
+
 ---
 
 ## 核心特色
@@ -54,11 +56,17 @@ flowchart LR
 4. 點擊左上角「**載入未封裝項目**」，選擇 **`文件 / 紅筆作文批改站-擴充功能`** 資料夾。
 5. 幾秒內軟體右上角燈號會轉為綠色「**瀏覽器橋接已連線**」，之後即可全程自動化批改。
 
+![擴充功能設定視窗與自動同步路徑](docs/screenshots/02-extension-setup.png)
+
 > 軟體頂部工具列亦內建完整的圖解「**使用教學**」，隨時可點擊查閱操作圖示與排解步驟。
+
+![軟體內建圖解使用教學視窗](docs/screenshots/03-user-guide.png)
 
 ---
 
 ## 四步批改操作指南
+
+![紅筆作文批改站主工作區：左側步驟 1 至 3、中央畫布與右側評分及手動貼入 JSON 區](docs/screenshots/01-workspace-overview.png)
 
 1. **步驟 1：設定評分標準與配分**
    在左側輸入標準名稱、作文語言、各向度名稱／配分／說明與補充指示，按「儲存」或「另存」保留為常用範本。
